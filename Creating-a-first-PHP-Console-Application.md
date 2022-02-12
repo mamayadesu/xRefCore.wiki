@@ -32,7 +32,8 @@ class Main
     }
 }
 ```
-Full API Documentation you can find [here](xrefcore.ru) or in `Documentation` folder of this repository
+Full API Documentation you can find [here](xrefcore.ru) or in `Documentation` folder of this repository.
+
 _Notice!_ All classes in application loads automatically before `Main` class initialized.
 
 ## Building application
