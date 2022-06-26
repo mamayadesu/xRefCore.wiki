@@ -44,4 +44,4 @@ $task = new AsyncTask($this, 20000, true, $this->MyMethod);
 
 List of `AsyncTask` methods could be found here: https://xrefcore.ru/classes/Scheduler-AsyncTask.html
 
-As a good example you can check example of usage xRefCore HTTP-server. This example also uses asynchronous task to handle requests in one time: https://github.com/mamayadesu/xRefCore_HttpServerExample/tree/main/src/Program
+As a good example you can check example of usage xRefCore HTTP-server. This example also uses asynchronous tasks to handle requests in one time: https://github.com/mamayadesu/xRefCore_HttpServerExample/tree/main/src/Program
