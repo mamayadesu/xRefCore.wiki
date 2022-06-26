@@ -14,7 +14,7 @@ It will be enough to initialize `AsyncTask` to create asynchronous task. The con
 public __construct(object $MyThis, int $Interval, bool $RunOnce, callable $TaskCallback[, IAsyncTaskParameters|null $Parameters = null ])
 ```
 
-1. `object $MyThis` callback-function which will be passed 4th parameter will be executed in context of this object<br><br>
+1. `object $MyThis` callback-function will be executed in context of this object<br><br>
 2. `int $Interval` execuction interval in milliseconds. 1 second = 1000 millisecond<br><br>
 3. `bool $RunOnce` if you set `true`, the callback will be executed only once. It's like Javascript's `setTimeout`<br><br>
 4. `callback $TaskCallback` your callback-function which will be executed asynchronously.<br>Function accepts two parameters `(AsyncTask $task, IAsyncTaskParameters $parameters)`<br>Function returns void.<br>The first parameter is object of your asynchronous task, the second is object which contains your parameters.<br>Callback can be passed as anonymous function or array-link to existing method.<br><br>
