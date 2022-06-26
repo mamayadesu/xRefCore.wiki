@@ -1,1 +1,1 @@
-The article was moved to [https://github.com/mamayadesu/xRefCoreCompiler/wiki/Installation-&-Usage](https://github.com/mamayadesu/xRefCoreCompiler/wiki/Installation-&-Usage)
+https://www.youtube.com/watch?v=7ymvlF0MSYA
