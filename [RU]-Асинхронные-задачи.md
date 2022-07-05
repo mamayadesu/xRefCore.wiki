@@ -14,7 +14,7 @@ use Scheduler\IAsyncTaskParameters;
 public __construct(object $MyThis, int $Interval, bool $RunOnce, callable $TaskCallback[, IAsyncTaskParameters|null $Parameters = null ])
 ```
 
-* `object $MyThis` в контексте этого объекта будет выполнятся callback-функция, которую вы передадите четвёртым параметром
+* `object $MyThis` в контексте этого объекта будет выполняться callback-функция, которую вы передадите четвёртым параметром
 * `int $Interval` интервал выполнения задачи в миллисекундах. 1 секунда = 1000 миллисекунд
 * `bool $RunOnce` если установить `true`, задача будет выполнена один раз. Подобно `setTimeout` в Javascript
 * `callback $TaskCallback` ваша callback-функция, которая будет запускаться асинхронно.<br>Функция принимает два параметра `(AsyncTask $task, IAsyncTaskParameters $parameters)`<br>Функция ничего не возвращает.<br>Первый параметр - объект вашей асинхронной задачи, второй - список параметров, который вы передадите пятым параметром.<br>Обратите внимание, что callback может быть передан двумя способами. Это может быть анонимная функция либо массив-указатель на существующий метод.
