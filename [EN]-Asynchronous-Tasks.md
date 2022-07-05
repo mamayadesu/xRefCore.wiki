@@ -14,10 +14,10 @@ It will be enough to initialize `AsyncTask` to create asynchronous task. The con
 public __construct(object $MyThis, int $Interval, bool $RunOnce, callable $TaskCallback[, IAsyncTaskParameters|null $Parameters = null ])
 ```
 
-* `object $MyThis` callback-function will be executed in context of this object<br><br>
-* `int $Interval` execuction interval in milliseconds. 1 second = 1000 millisecond<br><br>
-* `bool $RunOnce` if you set `true`, the callback will be executed only once. It's like Javascript's `setTimeout`<br><br>
-* `callback $TaskCallback` your callback-function which will be executed asynchronously.<br>Function accepts two parameters `(AsyncTask $task, IAsyncTaskParameters $parameters)`<br>Function returns void.<br>The first parameter is object of your asynchronous task, the second is object which contains your parameters.<br>Callback can be passed as anonymous function or array-link to existing method.<br><br>
+* `object $MyThis` callback-function will be executed in context of this object
+* `int $Interval` execuction interval in milliseconds. 1 second = 1000 millisecond
+* `bool $RunOnce` if you set `true`, the callback will be executed only once. It's like Javascript's `setTimeout`
+* `callback $TaskCallback` your callback-function which will be executed asynchronously.<br>Function accepts two parameters `(AsyncTask $task, IAsyncTaskParameters $parameters)`<br>Function returns void.<br>The first parameter is object of your asynchronous task, the second is object which contains your parameters.<br>Callback can be passed as anonymous function or array-link to existing method.
 * `IAsyncTaskParameters $Parameters` object which contains your parameter and can be gotten in your callback-function. Optional. If you don't set this parameter, `Scheduler\NoAsyncTaskParametes` will be sent to your callback, which also implemented `IAsyncTaskParameters`.
 
 <hr>
