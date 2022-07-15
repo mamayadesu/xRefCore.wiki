@@ -14,7 +14,7 @@ use CliForms\MenuBox\MenuBoxTypes;
 
 // перечисление вариантов нумераций элементов MenuBox.
 // Это может быть порядковое перечисление элементов (1, 2, 3...) либо же символьная нумерация (звёздочки, стрелки и пр.)
-use CliForms\RowHeaderType;
+use CliForms\Common\RowHeaderType;
 
 // Класс для создания элемента меню
 use CliForms\MenuBox\MenuBoxItem;
@@ -23,11 +23,11 @@ use CliForms\MenuBox\MenuBoxItem;
 Как вы уже поняли, для добавления элементов MenuBox используется отдельный класс. Это позволяет задать определённые параметры для каждого класса.
 Теперь разберём сигнатуру конструктора `MenuBox`
 ```php
-public __construct(string $title, object $mythis[, MenuBoxTypes $menuBoxType = MenuBoxTypes::InputItemNumberType ])
+public __construct(string $title, object $mythis[, MenuBoxTypes $menuBoxType = MenuBoxTypes::KeyPressType])
 ```
 * `string $title` заголовок MenuBox. На скриншоте выше он обозначен голубым цветом
 * `object $mythis` здесь вы должны передать объект, в контексте которого будут выполняться callback-функции элементов меню. Это может быть $this
-* `MenuBoxTypes $menuBoxType` вариант выбора элемента меню. По умолчанию установлен тип выбора варианта меню путём ввода. Но в этом примере мы разберём вариант передвижения между элементами путём нажатия клавиш
+* `MenuBoxTypes $menuBoxType` вариант выбора элемента меню. По умолчанию установлен тип выбора варианта меню путём использования стрелок на клавиатуре. Его мы и рассмотрим
 <hr>
 
 ### Пример конструирования меню
@@ -46,59 +46,72 @@ $menu->SetDescription("Я сделяль!!1");
 
 Теперь необходимо добавить несколько элементов меню. Для этого используется класс `MenuBoxItem`, который имеет следующую сигнатуру:
 ```php
-public __construct(string $name[, callable|null $callback = null ])
+public __construct(string $name, string $hint[, callable|null $callback = null ])
 ```
 
 * `string $name` название элемента, который будет отображён в меню
-* `callable $callback` функция, которая будет выполнения при выборе данного элемента
+* `string $hint` этот текст будет всплывать при наведении на текущий элемент
+* `callable $callback` функция, которая будет выполняться при выборе данного элемента
 
 Создадим и добавим четыре элемента + "нулевой" элемент. Первые три элемента пишут текст в консоль, четвёртый - меняет выбранный элемент на второй. Нулевой элемент закрывает меню.
 
 ```php
 $menu->
-    AddItem((new MenuBoxItem("test", function(MenuBox $menu)
+    AddItem((new MenuBoxItem("test", "Prints 'hello'", function(ItemClickedEvent $event) : void
     {
-        $menu->ResultOutputLine("Oh, hello!");
+        $event->MenuBox->ResultOutputLine("Oh, hello!");
     })))->
 
-    AddItem((new MenuBoxItem("foo bar", function(MenuBox $menu)
+    AddItem((new MenuBoxItem("foo bar", "", function(ItemClickedEvent $event) : void
     {
-        $menu->ResultOutputLine("Nothing here");
+        $event->MenuBox->ResultOutputLine("Nothing here");
     })))->
 
-    AddItem((new MenuBoxItem("Third item", function(MenuBox $menu)
+    AddItem((new MenuBoxItem("Third item", "", function(ItemClickedEvent $event) : void
     {
-        $menu->ResultOutputLine("MenuBox");
-        $menu->ResultOutputLine("is");
-        $menu->ResultOutputLine("awesome");
+        $event->MenuBox->ResultOutputLine("MenuBox");
+        $event->MenuBox->ResultOutputLine("is");
+        $event->MenuBox->ResultOutputLine("awesome");
     })))->
 
-    AddItem((new MenuBoxItem("Move me to second item", function(MenuBox $menu)
+    AddItem((new MenuBoxItem("Move me to second item", "If you press me, you will be moved to second item", function(ItemClickedEvent $event) : void
     {
-        $menu->SetSelectedItemNumber(2);
+        $event->MenuBox->SetSelectedItemNumber(2);
     })))->
 
-    SetZeroItem((new MenuBoxItem("Close Menu", function(MenuBox $menu)
+    SetZeroItem((new MenuBoxItem("Close Menu", "Closes menu", function(ItemClickedEvent $event) : void
     {
-        $menu->Close();
+        $event->MenuBox->Close();
     })));
 ```
+Как видите, мы добавляем обработчики событий, которые используют класс `ItemClickedEvent`. Данный класс описывает событие клика на тот или иной элемент. Не забудьте его тоже подключить в начале файла:
+```php
+use CliForms\MenuBox\Events\ItemClickedEvent;
+```
+
 Обратите внимание, что для вывода текста в консоль вместо обычного `Console::WriteLine()` используется `MenuBox->ResultOutputLine()`. Это связано с тем, что при обычном выводе текста в консоль после переключения на другой элемент, напечатанный текст сразу бы исчез.
 
-В MenuBox возможно добавить определённые события. Их всего четыре: элемент выбран; меню открылось; меню закрылось; изменён выбранный элемент. Callback-функция каждого из них принимает только `MenuBox $menu` - текущее меню. В качестве примера сделаем так, чтобы на экране всегда показывало номер выбранного элемента. Для этого используем свойство класса MenuBox `callable $SelectedItemChangedEvent`
+В MenuBox возможно добавить определённые события. Их всего четыре: нажата клавиша на клавиатуре; меню открылось; меню закрылось; изменён выбранный элемент. Callback-функция каждого из них принимает соответствующий класс, описывающий данное событие. Их список можно посмотреть здесь: https://xrefcore.ru/namespaces/cliforms-menubox-events.html . В качестве примера сделаем так, чтобы на экране всегда показывало номер выбранного элемента. Для этого используем свойство класса MenuBox `callable $SelectedItemChangedEvent`
 ```php
-$menu->ClickedEvent = function(MenuBox $menu) : void
+$menu->SelectedItemChanged = function(SelectedItemChangedEvent $event) : void
 {
+    $menu = $event->MenuBox;
     $menu->ClearResultOutput();
     $menu->ResultOutputLine("You selected item №" . $menu->GetSelectedItemNumber());
 };
+```
+
+И необходимо подключить класс, описывающий событие смены выбранного элемента меню:
+```php
+use CliForms\MenuBox\Events\SelectedItemChangedEvent;
 ```
 
 Теперь мы можем отрендерить построенное меню, используя соответствующий метод:
 ```php
 $menu->Render();
 ```
+И ваше меню загрузится!
 
-**Замечание** _Цвета, которые вы увидели на скриншоте - это стандартные цвета MenuBox. Вы можете настроить их по своему усмотрению. Для этого ознакомьтесь с полным списком методов на https://xrefcore.ru/classes/CliForms-MenuBox-MenuBox.html_
+**Замечание** _Цвета, которые вы увидели на скриншоте - это стандартные цвета MenuBox. Вы можете создать свой класс, наследовать нужный и заменить его параметры._
 
-**Внимание! Тот функционал, который представлен на данный момент, не является последним. xRefCore постоянно обновляется и в него часто добавляются новые фичи. В ближайшем обновлении в планах добавить ещё больше функционала, в том числе и для MenuBox!**
+**Внимание! В этом примере представлен лишь малая часть функционала. Вы можете посмотреть более подробный пример использования MenuBox здесь: https://github.com/mamayadesu/xRefCore_MenuExample2/blob/main/src/Program/Main.php**
