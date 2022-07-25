@@ -22,7 +22,7 @@ public __construct(object $MyThis, int $Interval, bool $RunOnce, callable $TaskC
 
 <hr>
 
-1st example:
+**1st example:**
 ```php
 $task = new AsyncTask($this, 1000, false, function(AsyncTask $myTask, IAsyncTaskParameters $params) : void
 {
@@ -31,13 +31,75 @@ $task = new AsyncTask($this, 1000, false, function(AsyncTask $myTask, IAsyncTask
 ```
 In this example anonymous callback-function is using, which prints "foo bar" to screen. The callback-function is executing every 1 second.<br><br>
 
-2nd example:
+**2nd example:**
 ```php
 $task = new AsyncTask($this, 20000, true, [$this, "MyMethod"]);
 ```
 In this example asynchronous task will execute `MyMethod` after 20 second when `AsyncTask` initialized. If PHP had a little more of its syntactic capabilities, you could write like this:
 ```php
 $task = new AsyncTask($this, 20000, true, $this->MyMethod);
+```
+<br>
+
+**3rd example**:
+
+```php
+<?php
+declare(ticks = 1);
+
+namespace Program;
+
+use IO\Console;
+use Scheduler\AsyncTask;
+use Scheduler\IAsyncTaskParameters;
+
+class Main
+{
+    private int $counter = 3;
+
+    public function __construct(array $args)
+    {
+        new AsyncTask($this, 1000, false, function(AsyncTask $task, IAsyncTaskParameters $parameters) : void
+        {
+            if ($this->counter == 0)
+            {
+                Console::WriteLine("Time is over");
+                exit;
+            }
+            Console::WriteLine("Application will be closed in " . $this->counter);
+            $this->counter--;
+        });
+
+        for ($i = 1; $i > 0; $i++)
+        {
+            Console::WriteLine("Counter: " . $i);
+            usleep(250 * 1000);
+        }
+    }
+}
+```
+Result:
+```
+Counter: 1
+Counter: 2
+Counter: 3
+Counter: 4
+Application will be closed in 3
+Counter: 5
+Counter: 6
+Counter: 7
+Counter: 8
+Application will be closed in 2
+Counter: 9
+Counter: 10
+Counter: 11
+Counter: 12
+Application will be closed in 1
+Counter: 13
+Counter: 14
+Counter: 15
+Counter: 16
+Time is over
 ```
 
 <hr>
