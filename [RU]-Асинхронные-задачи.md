@@ -39,7 +39,67 @@ $task = new AsyncTask($this, 20000, true, [$this, "MyMethod"]);
 ```php
 $task = new AsyncTask($this, 20000, true, $this->MyMethod);
 ```
+<br>
 
+Пример 3:
+```php
+<?php
+declare(ticks = 1);
+
+namespace Program;
+
+use IO\Console;
+use Scheduler\AsyncTask;
+use Scheduler\IAsyncTaskParameters;
+
+class Main
+{
+    private int $counter = 3;
+
+    public function __construct(array $args)
+    {
+        new AsyncTask($this, 1000, false, function(AsyncTask $task, IAsyncTaskParameters $parameters) : void
+        {
+            if ($this->counter == 0)
+            {
+                Console::WriteLine("Время вышло");
+                exit;
+            }
+            Console::WriteLine("Приложение закроется через " . $this->counter);
+            $this->counter--;
+        });
+
+        for ($i = 1; $i > 0; $i++)
+        {
+            Console::WriteLine("Число: " . $i);
+            usleep(250 * 1000);
+        }
+    }
+}
+```
+Результат выполнения:
+```
+Число: 1
+Число: 2
+Число: 3
+Число: 4
+Приложение закроется через 3
+Число: 5
+Число: 6
+Число: 7
+Число: 8
+Приложение закроется через 2
+Число: 9
+Число: 10
+Число: 11
+Число: 12
+Приложение закроется через 1
+Число: 13
+Число: 14
+Число: 15
+Число: 16
+Время вышло
+```
 <hr>
 
 Список всех методов `AsyncTask` можно посмотреть здесь: https://xrefcore.ru/classes/Scheduler-AsyncTask.html
