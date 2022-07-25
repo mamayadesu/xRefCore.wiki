@@ -22,7 +22,7 @@ public __construct(object $MyThis, int $Interval, bool $RunOnce, callable $TaskC
 
 <hr>
 
-Пример 1:
+**Пример 1:**
 ```php
 $task = new AsyncTask($this, 1000, false, function(AsyncTask $myTask, IAsyncTaskParameters $params) : void
 {
@@ -31,7 +31,7 @@ $task = new AsyncTask($this, 1000, false, function(AsyncTask $myTask, IAsyncTask
 ```
 В этом примере используется анонимная callback-функция, которая выводит на экран "foo bar". Задача будет выполнять эту callback-функцию каждую секунду.<br><br>
 
-Пример 2:
+**Пример 2:**
 ```php
 $task = new AsyncTask($this, 20000, true, [$this, "MyMethod"]);
 ```
@@ -41,7 +41,7 @@ $task = new AsyncTask($this, 20000, true, $this->MyMethod);
 ```
 <br>
 
-Пример 3:
+**Пример 3:**
 ```php
 <?php
 declare(ticks = 1);
