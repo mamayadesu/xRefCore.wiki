@@ -8,10 +8,6 @@ At the first you have to import nessesary classes:
 // constructs and render menu
 use CliForms\MenuBox\MenuBox;
 
-// enumeration of types of movement between MenuBox items.
-// There are only two of them - a menu using keys to move between elements and entering the element number
-use CliForms\MenuBox\MenuBoxTypes;
-
 // enumeration of options for numbering MenuBox elements.
 // This can be a numeric enumeration of items (1, 2, 3...) or symbolic numbering (asterisks, arrows, etc.)
 use CliForms\Common\RowHeaderType;
@@ -23,11 +19,10 @@ use CliForms\MenuBox\MenuBoxItem;
 As you already understood, another class is used to add MenuBox items. This allows you to set specific parameters for each item.
 Now let's check the signature of the `MenuBox` constructor
 ```php
-public __construct(string $title, object $mythis[, MenuBoxTypes $menuBoxType = MenuBoxTypes::KeyPressType ])
+public __construct(string $title, object $mythis)
 ```
 * `string $title` MenuBox header. In the screenshot above, it is marked in blue.
 * `object $mythis` here you have to pass an object in the context of which the callback functions of the menu items will be executed. It could be $this
-* `MenuBoxTypes $menuBoxType` option to select a menu item. By default, the menu option selection type is set by input. So we'll check this MenuBox type
 <hr>
 
 ### Example of menu constructing
@@ -36,7 +31,7 @@ Creating an instance of MenuBox
 // header has "========== Hello World ==========".
 // We're using the same class for callback functions
 // Item selection type - using keys
-$menu = new MenuBox("========== Hello World ==========", $this, MenuBoxTypes::KeyPressType);
+$menu = new MenuBox("========== Hello World ==========", $this);
 ```
 
 Optionally, set the description of the menu under the header. In the screenshot above, it is marked in orange.
@@ -103,6 +98,11 @@ $menu->SelectedItemChanged = function(SelectedItemChangedEvent $event) : void
 And you need to import a class that describes the event of changing the selected menu item:
 ```php
 use CliForms\MenuBox\Events\SelectedItemChangedEvent;
+```
+
+If you are going to make some fairly large menus, or if the elements on it will be dynamic, it would be very useful to make the menu scrollable. Let's say you want to display a maximum of 15 items per page:
+```php
+$menu->ItemsContainerHeight(15);
 ```
 
 Now we can render the built menu using the appropriate method:
