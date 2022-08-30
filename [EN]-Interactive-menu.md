@@ -30,7 +30,6 @@ Creating an instance of MenuBox
 ```php
 // header has "========== Hello World ==========".
 // We're using the same class for callback functions
-// Item selection type - using keys
 $menu = new MenuBox("========== Hello World ==========", $this);
 ```
 
