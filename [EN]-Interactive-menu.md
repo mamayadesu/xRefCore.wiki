@@ -85,7 +85,7 @@ use CliForms\MenuBox\Events\ItemClickedEvent;
 
 Note that instead of the usual `Console::WriteLine()` to output text to the console, `MenuBox->ResultOutputLine()` is used. This is due to the fact that in the normal output of text to the console after switching to another item, the printed text would immediately disappear.
 
-It is possible to add events in the MenuBox. There are only four of them: the keyboard's key pressed; menu opened; menu closed; the selected item has been changed. The callback function of each of them takes the corresponding class that describes the triggered event. Their list can be found here: https://xrefcore.ru/namespaces/cliforms-menubox-events.html . As an example, let's make it so that the screen always shows the number of the selected item. To do this, use the MenuBox class property `callable $SelectedItemChangedEvent`
+It is possible to add events in the MenuBox. There are only four of them: the keyboard's key pressed; menu opened; menu closed; the selected item has been changed. The callback function of each of them takes the corresponding class that describes the triggered event. Their list can be found here: https://docs.xrefcore.ru/namespaces/cliforms-menubox-events.html . As an example, let's make it so that the screen always shows the number of the selected item. To do this, use the MenuBox class property `callable $SelectedItemChangedEvent`
 ```php
 $menu->SelectedItemChanged = function(SelectedItemChangedEvent $event) : void
 {
