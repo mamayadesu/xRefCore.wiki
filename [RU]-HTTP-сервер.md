@@ -103,7 +103,7 @@ class Main
             Console::WriteLine("Сервер запущен!");
         });
 
-        $server->On("request", function(Request $request, Response $response) : void
+        $this->server->On("request", function(Request $request, Response $response) : void
         {
             Console::WriteLine("Запрос от " . $request->RemoteAddress . ":" . $request->RemotePort . " ::: " . $request->RequestUri);
             $open = "<html><head><meta charset='utf-8'></head><body>";
