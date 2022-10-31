@@ -150,7 +150,7 @@ class Main
 }
 ```
 
-<p>Note that some use <code>PrintBody()</code> and some use <code>End()</code>. These two methods differ in that the first one only sends the body of the client's page, while the second one also closes the connection with the client.</p>
+<p>Note that some use <code>PrintBody()</code> and some use <code>End()</code>. These two methods differ in that the first one only sends the page body to the client, and the second one also closes the connection with the client.</p>
 <p>An example with Cookies was also given here. The signature of the <code>SetCookie()</code> method of the <code>Response</code> class is similar to the signature of the standard PHP function <code>setcookie()</code>
 
 Our application will have several pages:
