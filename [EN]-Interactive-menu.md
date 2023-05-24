@@ -101,7 +101,7 @@ use CliForms\MenuBox\Events\SelectedItemChangedEvent;
 
 If you are going to make some fairly large menus, or if the elements on it will be dynamic, it would be very useful to make the menu scrollable. Let's say you want to display a maximum of 15 items per page:
 ```php
-$menu->ItemsContainerHeight(15);
+$menu->ItemsContainerHeight = 15;
 ```
 
 Now we can render the built menu using the appropriate method:
