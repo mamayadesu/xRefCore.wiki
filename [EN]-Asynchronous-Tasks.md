@@ -104,7 +104,7 @@ Time is over
 
 <hr>
 
-List of `AsyncTask` methods could be found here: https://xrefcore.ru/en/docs/classes/Scheduler-AsyncTask.html
+List of `AsyncTask` methods could be found here: https://xrefcore.ru/docs/classes/Scheduler-AsyncTask.html
 
 As a good example you can check example of usage xRefCore HTTP-server. This example also uses asynchronous tasks to handle requests in one time: https://github.com/mamayadesu/xRefCore_HttpServerExample/tree/main/src/Program
 <hr>
@@ -112,7 +112,7 @@ As a good example you can check example of usage xRefCore HTTP-server. This exam
 ## Notes:
 * `Console::ReadLine()` and `Console::ReadKey()` do not block asynchronous tasks. However, these methods block all other code if they are run in an asynchronous task.
 * Asynchronous tasks are **not multi-threads**. Asynchronous tasks run on the same thread
-* We recommend that you do not run code in asynchronous tasks that take a long time to execute. If you need parallel execution, use https://xrefcore.ru/en/docs/namespaces/threading.html or split code execution into iterations
+* We recommend that you do not run code in asynchronous tasks that take a long time to execute. If you need parallel execution, use https://xrefcore.ru/docs/namespaces/threading.html or split code execution into iterations
 * Since asynchronous tasks run on the same thread, you can easily control the main code objects
 * For the correct operation of asynchronous tasks, it is recommended to immediately put `declare(ticks=1)` after the `<?php` tag
 * Handlers for Ctrl+C and other hotkeys interrupt asynchronous tasks. This means that if such a handler is running, asynchronous tasks will not work until the end of its execution.
