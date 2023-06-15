@@ -6,6 +6,7 @@
 use HttpServer\Server;
 use HttpServer\Request;
 use HttpServer\Response;
+use HttpServer\ServerEvents
 ```
 
 <p>The first class is responsible for the web server itself. The second contains information about the received request, such as the client's IP address and headers. The third class is needed to set the response header and page body. You don't need the second and third class constructors. The web server will generate the objects automatically.</p>
@@ -20,13 +21,13 @@ public __construct([string $address = "0.0.0.0" ][, int $port = 8080 ])
 <h1>Events</h1>
 <p>HTTP server has four events:</p>
 
-* <b>start</b> - HTTP-server started
-* <b>request</b> - a new request received
-* <b>shutdown</b> - HTTP-server stopped
-* <b>throwable</b> - uncaught exception while handling request
+* <b>ServerEvents::Start</b> - HTTP-server started
+* <b>ServerEvents::Request</b> - a new request received
+* <b>ServerEvents::Shutdown</b> - HTTP-server stopped
+* <b>ServerEvents::Throwable</b> - uncaught exception while handling request
 
 Each event has its own callback and its own set of parameters
-<h2>start</h2>
+<h2>Start</h2>
 
 ```php
 function(Server $server) : void
@@ -34,15 +35,15 @@ function(Server $server) : void
 
 The <code>$server</code> parameter contains the given HTTP server object
 
-<h2>request</h2>
+<h2>Request</h2>
 
 ```php
-function(Request $request, Response $response) : void
+function(Request $request, Response $response, Server $server) : void
 ```
 
 In the callback of this event, absolutely all incoming requests will be processed.
 
-<h2>shutdown</h2>
+<h2>Shutdown</h2>
 
 ```php
 function(Server $server) : void
@@ -50,19 +51,19 @@ function(Server $server) : void
 
 The <code>$server</code> parameter contains the given HTTP server object
 
-<h2>throwable</h2>
+<h2>Throwable</h2>
 
 ```php
-function(Request $request, Response $response, \Throwable $throwable) : void
+function(Request $request, Response $response, \Throwable $throwable, Server $server) : void
 ```
 <hr>
 <p>All events are registered using the following method:</p>
 
 ```php
-public On(string $eventName, callable $callback) : void
+public On(ServerEvents $eventName, callable $callback) : void
 ```
 
-* <code>$eventName</code> contains the name of the registered event (start, request, etc.)
+* <code>$eventName</code> The registered event
 * <code>$callback</code> contains an anonymous function
 
 <p>Please note that only one callback can be attached to event.</p>
@@ -90,6 +91,7 @@ namespace Program;
 use HttpServer\Server;
 use HttpServer\Request;
 use HttpServer\Response;
+use HttpServer\ServerEvents;
 use IO\Console;
 
 class Main
@@ -98,12 +100,12 @@ class Main
     public function __construct(array $args)
     {
         $this->server = new Server("127.0.0.1", 80);
-        $this->server->On("start", function(Server $server) : void
+        $this->server->On(ServerEvents::Start, function(Server $server) : void
         {
             Console::WriteLine("Server started!");
         });
 
-        $this->server->On("request", function(Request $request, Response $response) : void
+        $this->server->On(ServerEvents::Request, function(Request $request, Response $response) : void
         {
             Console::WriteLine("Request from " . $request->RemoteAddress . ":" . $request->RemotePort . " ::: " . $request->RequestUri);
             $open = "<html><head><meta charset='utf-8'></head><body>";
