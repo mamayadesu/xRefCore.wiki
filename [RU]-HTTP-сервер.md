@@ -54,7 +54,7 @@ function(Server $server) : void
 <h2>throwable</h2>
 
 ```php
-function(Request $request, Response $response, \Throwable $throwable) : void
+function(Request $request, Response $response, \Throwable $throwable, Server $server) : void
 ```
 <hr>
 <p>Все события регистрируются с помощью следующего метода:</p>
