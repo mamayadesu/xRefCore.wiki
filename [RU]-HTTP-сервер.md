@@ -6,6 +6,7 @@
 use HttpServer\Server;
 use HttpServer\Request;
 use HttpServer\Response;
+use HttpServer\ServerEvents;
 ```
 
 <p>Первый класс отвечает за сам веб-сервер. Второй содержит в себе информацию о полученном запросе, такие как IP-адрес клиента и заголовки. Третий класс нужен для установки заголовок ответа и тела страницы. Конструкторы второго и третьего классов вам не нужны. Веб-сервер сгенерирует объекты автоматически.</p>
@@ -20,13 +21,13 @@ public __construct([string $address = "0.0.0.0" ][, int $port = 8080 ])
 <h1>События</h1>
 <p>HTTP-сервер имеет четыре события:</p>
 
-* <b>start</b> - HTTP-сервер запущен
-* <b>request</b> - поступление нового запроса
-* <b>shutdown</b> - HTTP-сервер завершил свою работу
-* <b>throwable</b> - во время выполнения запроса было выброшено исключение
+* <b>ServerEvents::Start</b> - HTTP-сервер запущен
+* <b>ServerEvents::Request</b> - поступление нового запроса
+* <b>ServerEvents::Shutdown</b> - HTTP-сервер завершил свою работу
+* <b>ServerEvents::Throwable</b> - во время выполнения запроса было выброшено исключение
 
 Каждое событие имеет свой callback и свой набор параметров
-<h2>start</h2>
+<h2>Start</h2>
 
 ```php
 function(Server $server) : void
@@ -34,15 +35,15 @@ function(Server $server) : void
 
 Параметр <code>$server</code> содержит объект данного HTTP-сервера
 
-<h2>request</h2>
+<h2>Request</h2>
 
 ```php
-function(Request $request, Response $response) : void
+function(Request $request, Response $response, Server $server) : void
 ```
 
 В callback данного события и будут обрабатываться абсолютно все входящие запросы.
 
-<h2>shutdown</h2>
+<h2>Shutdown</h2>
 
 ```php
 function(Server $server) : void
@@ -59,10 +60,10 @@ function(Request $request, Response $response, \Throwable $throwable) : void
 <p>Все события регистрируются с помощью следующего метода:</p>
 
 ```php
-public On(string $eventName, callable $callback) : void
+public On(ServerEvents $eventName, callable $callback) : void
 ```
 
-* <code>$eventName</code> содержит название регистрируемого события (start, request и т.д.)
+* <code>$eventName</code> регистрируемое событие
 * <code>$callback</code> содержит анонимную функцию
 
 <p>Учтите, что к одному событию можно привязать только один callback.</p>
@@ -90,6 +91,7 @@ namespace Program;
 use HttpServer\Server;
 use HttpServer\Request;
 use HttpServer\Response;
+use HttpServer\ServerEvents;
 use IO\Console;
 
 class Main
@@ -98,12 +100,12 @@ class Main
     public function __construct(array $args)
     {
         $this->server = new Server("127.0.0.1", 80);
-        $this->server->On("start", function(Server $server) : void
+        $this->server->On(ServerEvents::Start, function(Server $server) : void
         {
             Console::WriteLine("Сервер запущен!");
         });
 
-        $this->server->On("request", function(Request $request, Response $response) : void
+        $this->server->On(ServerEvents::Request, function(Request $request, Response $response, Server $server) : void
         {
             Console::WriteLine("Запрос от " . $request->RemoteAddress . ":" . $request->RemotePort . " ::: " . $request->RequestUri);
             $open = "<html><head><meta charset='utf-8'></head><body>";
