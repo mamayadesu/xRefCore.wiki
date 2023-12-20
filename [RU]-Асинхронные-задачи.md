@@ -48,6 +48,7 @@ declare(ticks = 1);
 
 namespace Program;
 
+use Application\Application;
 use IO\Console;
 use Scheduler\AsyncTask;
 use Scheduler\IAsyncTaskParameters;
@@ -72,7 +73,7 @@ class Main
         for ($i = 1; $i > 0; $i++)
         {
             Console::WriteLine("Число: " . $i);
-            usleep(250 * 1000);
+            Application::Wait(250);
         }
     }
 }
